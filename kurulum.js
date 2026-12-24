@@ -9,7 +9,7 @@ const ADIM = ios ? [[PAYLAS, 'Paylaş simgesine dokun', 'Görünmüyorsa önce �
   : [[NOKTA, 'Tarayıcının ⋮ menüsünü aç', 'Sağ üst köşede.'], [ARTI, '“Ana ekrana ekle”yi seç', 'Bazı telefonlarda “Uygulamayı yükle” yazar.'], [TAMAM, 'Onayla', 'Rulo artık ana ekranında, oradan aç.']];
 export const payBekle = async () => { if (navigator.standalone !== true || !pay) return; const t = performance.now(); while (pay.offsetHeight < 2 && performance.now() - t < 600) await new Promise(r => setTimeout(r, 30)); }; // ilk çizim çentik payı bilinince
 // Yazı tipi sayfayı bekletmez; halı yazısı ve etiketler çizilmeden önce beklenir (en çok 1,5 sn)
-export const yaziTipi = Promise.race([(async () => { const l = $('yazitipi'); if (l.media !== 'all') await new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); }); await document.fonts.load("800 40px 'Baloo 2'"); })().catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+export const yaziTipi = Promise.race([(async () => { const l = $('yazitipi'); if (l.media !== 'all') await new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); }); await document.fonts.load("800 40px 'Baloo 2'", 'AşğıİŞçöü×'); })().catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
 // Tam ekranda sayfa parmakla kaymasın; pencerelerin içi kayabilir
 if (uygulama) addEventListener('touchmove', e => { const d = e.target.closest?.('dialog'); if (!d || d.scrollHeight <= d.clientHeight) e.preventDefault(); }, { passive: false });
 let istem = null;

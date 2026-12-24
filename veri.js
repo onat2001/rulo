@@ -17,7 +17,10 @@ export const DEFTER = [
   ['Sipariş', 116, 'İstenen renklerden üçlü yap. Hepsi tamamlanınca bölüm biter.', { s: ['rulo', 5] }], ['Örgülü halılar', 121, 'İki halı birbirinin hem altından hem üstünden geçer. Uçları sırayla aç.', { h: 'orgu' }],
   ['İnatçı halı', 127, 'Başka halıya dokunursan geri açılır. Başladıysan bitir.', { h: 'inatci' }], ['Bölmeli raf', 133, 'Yatay halılar sola, dikeyler sağa gider. İki taraf ayrı dolar.', { p: '⇆' }],
   ['Çamaşır ipi', 139, 'Rulolar yer değiştirmez. Yalnız yan yana üç aynı renk birleşir.', { h: 'ip' }], ['Miras rulolar', 145, 'Raf dolu başlar. Önce onlara üçüncü rengi bul.', { s: ['rulo', 6] }],
-  ['Kapaklı göz', 146, 'Her üçlüde bir kapak açılır, rafa yer eklenir.', { p: '▤' }], ['Çatlak raf', 151, 'Her üçlüde çatlak bir göz kırılır. Raf gittikçe daralır.', { p: '⚡' }]
+  ['Kapaklı göz', 146, 'Her üçlüde bir kapak açılır, rafa yer eklenir.', { p: '▤' }], ['Çatlak raf', 151, 'Her üçlüde çatlak bir göz kırılır. Raf gittikçe daralır.', { p: '⚡' }],
+  ['Dev pati', 157, 'Sayaç bitince raftaki en sağdaki ruloyu kapar, halıyı geri serer. Raf boşsa boşa gider.', { s: ['pati', 1] }], ['Uçan halı', 163, 'Üstü boşken dokun: havalanır, işaretli yere konar. Sonra sarılır.', { h: 'ucan' }],
+  ['Boya kazanı', 169, 'Üstü açılınca devrilir, bir rengi öbürüne boyar. Raftakiler de boyanır.', { s: ['kazan', 1] }], ['Takla', 175, 'Oklu halı toplanınca yığın ters döner. En alttaki en üste çıkar.', { p: '⟲' }],
+  ['Sarılan zemin', 181, 'Üstteki yığın bitince zemin sarılır, altından yeni bir yığın çıkar. Raf olduğu gibi kalır.', { s: ['hatira', 30] }]
 ].map(([ad, b, metin, r]) => ({ ad, b: b - 1, metin, r }));
 export const SEKIL = [ // renk desteği: her renge bir şekil (0-1 aralığında çizim)
   x => x.arc(0, 0, 0.62, 0, 7), x => { x.moveTo(0, -0.72); x.lineTo(0.7, 0.52); x.lineTo(-0.7, 0.52); x.closePath(); }, x => x.rect(-0.55, -0.55, 1.1, 1.1), x => { for (let k = 0; k < 10; k++) { const r = k & 1 ? 0.32 : 0.78, a = k * 0.6283; x.lineTo(Math.sin(a) * r, -Math.cos(a) * r); } x.closePath(); },

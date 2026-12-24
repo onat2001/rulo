@@ -3,7 +3,7 @@
 // Renk dili: kırmızı düğüm Zehra'nın, mavi düğüm Safiye'nin. Halıyı kim kesti sorusu 18. odada (Bodrum) cevap bulur.
 // Sayfa: k konuşan (yoksa anlatıcı), t metin, r resim ('esya' bulunan eşya, 'kedi0' uyuyan, 'kedi1' oturan, 'kedi2' zıplayan, 'hali' büyük halı, öbürleri motif.js'deki dokuma resimler)
 export const KISI = { nine: ['Zehra Nine, mektupta', 'nine'], ninet: ['Zehra Nine, telefonda', 'nine'], dede: ['Halil Dede, eski bir notta', 'dede'], deniz: ['Deniz, telefonda', 'deniz'], nermin: ['Nermin, telefonda', 'nermin'], nerminh: ['Nermin, kapıda', 'nermin'], cem: ['Cem, telefonda', 'cem'], posta: ['Postacı, kapıda', 'posta'] }; // etiket, yüz
-export const ILMEK = [['Birinci ilmek', 'Ev sana emanet', 0], ['İkinci ilmek', 'İki kardeş', 5], ['Üçüncü ilmek', 'Bayram sofrası', 11], ['Dördüncü ilmek', 'Makas', 17], ['Son ilmek', 'Kapı çalıyor', 22]];
+export const ILMEK = [['Birinci ilmek', 'Ev sana emanet', 0], ['İkinci ilmek', 'İki kardeş', 5], ['Üçüncü ilmek', 'Bayram sofrası', 11], ['Dördüncü ilmek', 'Makas', 17], ['Son ilmek', 'Kapı çalıyor', 22], ['Uyanış', 'Ev uyandı', 26]];
 const s = (t, r, k) => ({ t, r, k }), n = (t, r) => s(t, r, 'nine');
 // giris: odanın ilk bölümünden önce. esya: 4. bölümde bulunan ipucu [ad, metinler]. motif: [anahtar, ad, anlam]. cumle: ninenin mektubundan bir satır. son: parçadan sonra
 export const HIKAYE = [
@@ -85,6 +85,20 @@ export const HIKAYE = [
   { giris: [s('Kuleden yol görünüyor. Ufukta tek farı titreyen eski bir araba var.', 'yol')],
     esya: ['Evin tapusu', s('Anahtarın yanından evin tapusu çıktı. Arkasında bir not var.'), n('Ev, halıyı toplayana kalır. Satmak yasak, misafir mecburi.')],
     motif: ['son', 'Senin kuşun', 'Ailenin en yeni üyesi.'], cumle: 'Ağaçta bir kuşun yeri boş. Onu sana bıraktım, rengini sen seç.', son: [s('Zil çaldı. Kapıda iki kadın var: birinin yazması kırmızı, birinin mavi.', 'kapi'), s('Safiye halıya eğildi. “Düğümü yine soldan atmışsın” dedi. Nine güldü. Yirmi yıl orada bitti.', 'kapi'), s('O akşam sofra halının üstüne kuruldu. Herkes konuştu. Nine bile.', 'aile'), s('Rulo tam ortaya kıvrıldı. Halının altında artık hiçbir şey yok.', 'kedi0')] }];
+// Halı tamamlandıktan sonra ev uyanır: 27-31. odalar. Halı parçası yok; giriş, hatıra ve oda bitince kısa bir son
+export const UYANIS = [
+  { giris: [s('Son parça da yerine oturunca ev derin bir nefes aldı. Tahtalar gerindi, perdeler esnedi.', 'hali'), s('Bu ev bütün halıyla uslu durmaz, kuzum. Söylemeyi unuttum mu?', null, 'ninet'), s('Avluda bir pati izi var. Sofra kadar.', 'kedi1')],
+    esya: ['Yün fare', s('Kuyruğu ısırılmış. Diş izleri bir karış.'), n('Rulo küçükken örmüştüm. Rulo o zaman küçüktü.')], son: [s('Dev pati başını uzattı, okşandı, küçüldü. Meğer Rulo’nun gölgesiymiş.', 'kedi0')] },
+  { giris: [s('Damda bir halı asılı. İp yok.', 'kedi2'), s('Halil onunla istemeye geldi beni. Babam arabasını sordu, damı gösterdi.', null, 'ninet')],
+    esya: ['Sihirli lamba', s('Ovdun. İçinden yalnız duman çıktı, bir de not.'), s('Dilek hakkı bitti. Son dileğim sendin, Zehra.', null, 'dede')], son: [s('Halı seni bir tur gezdirdi. Yukarıdan ev küçücük, ışıkları sıcacık.', 'kedi1')] },
+  { giris: [s('Boyahanede kazanlar kendi kendine fokurduyor.', 'kedi1'), n('Bir damla fazla kaçtı mı bütün mahalle mor gezerdi. Bir hafta.')],
+    esya: ['Gökkuşağı fırçası', s('Kılları yedi renk. Hiç yıkanmamış.'), s('Onunla evi boyamıştım. Annem kızmadı, kapıyı da boyattı.', null, 'deniz')], son: [s('Eller, burunlar, bir de kuyruk: hepsi başka renk.', 'kediler')] },
+  { giris: [s('Bu odada lamba yerde, halı tavanda. Rulo hiç şaşırmadı.', 'kedi2'), s('Ters duran sensin, kuzum. Oda gayet düz.', null, 'ninet')],
+    esya: ['Topaç', s('Kendi kendine dönüyor. Kimse çevirmemiş.'), n('Cem çevirdi. 1987’de.')], son: [s('Oda son bir kez döndü ve doğru yerinde durdu. Galiba.', 'kedi0')] },
+  { giris: [s('Merdivenin altında bir kapı buldun. Planda yok.', 'kapi'), n('Her evin bir gizli katı olur. Bizimkinin birkaç tane.')],
+    esya: ['Minik ev', s('Bu evin küçüğü. İçine baktın: içinde bir minik ev daha var.')], son: [s('En alttaki zeminin altından Salon çıktı. Başladığın yer.', 'yol'), s('Rulo ilk halının üstüne kıvrıldı. Ev de onunla birlikte uyudu.', 'kedi0')] }];
+export const ODAH = [...HIKAYE, ...UYANIS]; // bütün odalar
+export const odaSay = (K, o) => { const g = new Set(K.g); return [0, 1, 2, 3, 4, 5].filter(k => g.has(o * 6 + k)).length; };
 // Evin 48 eşyası için ninenin birer satırlık anısı (sıra app.js'deki ESYA ile aynı)
 export const ANI = ['Halil’in ilk kazancı. Harcamaya kıyamadık.', 'Cem üttü, Nermin geri üttü.', 'Son sayfası yok. Her gece başka bitirdim.', 'Banyodan kaçmayı hep başarır.', 'Geri kalır. Halil de acele etmezdi.', 'Kedi takmadı, kapıya astım.', 'Rulo’dan önce bulduysan şanslısın.', 'Falında hep yol çıkardı.', 'Yenmez. Süs.', 'Reçelin başında nöbet tutar.', 'Deniz’in ilk dikişi. Biraz yamuk, çok güzel.', 'Kulağına tut, bizim balayı.',
   'Seviyor çıktı. Üç kere saydım.', 'Rulo’nun en eski düşmanı.', 'Elektrik faturasıymış.', 'Başımdaymış, bütün evi aradım.', 'Herkesin gözü kapalı, bir benimki açık.', 'Nermin onsuz uyumazdı.', 'Teki bulunur, eşi bulunmaz.', 'Ucu küt, sözü keskin.', 'Hangi paltonundu, bilen yok.', 'Cem ilk R’yi yazdı. Ters.', 'Halının kenarı onun otobanıydı.', 'Üç çocuk büyüttü, hâlâ dimdik.',

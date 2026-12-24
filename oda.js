@@ -29,7 +29,13 @@ export const ODA = [
   { duvar: '#c9cdc4', des: 'tugla', zemin: 'beton', yerR: '#a3a7a3', raf: '#b05e3a', gok: 'yagmur', isik: 'bulut', sus: [30, 19], yer: [4, 6], koyu: '#5c625e' },
   { duvar: '#f2b795', des: 'sarmasik', zemin: 'mozaik', yerR: '#cf7050', yer2: '#fbe9cf', raf: '#a96a42', gok: 'deniz', isik: 'yaprak', sus: [31, 5], yer: [2, 3], koyu: '#9a5a40' },
   { duvar: '#a88d70', des: 'oluklu', zemin: 'kalas', yerR: '#98795a', raf: '#80522f', gok: 'sehir', isik: 'fener', sus: [32, 6], yer: [7, 4], isikli: 1, koyu: '#46372a' },
-  { duvar: '#6a668f', des: 'tasduvar', zemin: 'tas', yerR: '#918ba6', raf: '#5f3f33', gok: 'gece', isik: 'ates', sus: [33, 14], yer: [4, 3], isikli: 1, koyu: '#2c2844' }];
+  { duvar: '#6a668f', des: 'tasduvar', zemin: 'tas', yerR: '#918ba6', raf: '#5f3f33', gok: 'gece', isik: 'ates', sus: [33, 14], yer: [4, 3], isikli: 1, koyu: '#2c2844' },
+  // 27-31. odalar: ev uyandı
+  { duvar: '#e6b98a', des: 'sarmasik', zemin: 'tas', yerR: '#d8b48a', raf: '#a5683c', gok: 'bahce', isik: 'gunes', sus: [24, 27], yer: [2, 0], koyu: '#8a5a34' },
+  { duvar: '#46508f', des: 'yildiz', zemin: 'altigen', yerR: '#8f6f9e', raf: '#7a4a3a', gok: 'gece', isik: 'lamba', sus: [22, 6], yer: [3, 7], isikli: 1, koyu: '#262c5c' },
+  { duvar: '#f4d6c4', des: 'lambri', zemin: 'mozaik', yerR: '#d96a5a', yer2: '#fbe9cf', raf: '#b4693c', gok: 'gokkusagi', isik: 'gunes', sus: [17, 10], yer: [0, 6], koyu: '#a34f42' },
+  { duvar: '#6fa9a0', des: 'ekose', zemin: 'dama', yerR: '#f3e6cf', yer2: '#3f7f86', raf: '#8a4f34', gok: 'aksam', isik: 'gunes', sus: [33, 18], yer: [5, 3], koyu: '#2b5a5c' },
+  { duvar: '#7a4a5e', des: 'damask', zemin: 'balik', yerR: '#b87848', raf: '#6a3a26', gok: 'gece', isik: 'fener', sus: [23, 7], yer: [1, 4], isikli: 1, koyu: '#43222f' }];
 const yeni = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; };
 // Bulanık çizim: Safari'de tuval süzgeci yok, küçük çizip büyütüyoruz
 export const bulanik = (x, w, h, k, f) => { const a = yeni(w / k, h / k), y = a.getContext('2d'); y.scale(1 / k, 1 / k); f(y); const b = yeni(w / k * 2, h / k * 2), z = b.getContext('2d'); z.imageSmoothingQuality = 'high'; z.drawImage(a, 0, 0, b.width, b.height); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, 0, w, h); };

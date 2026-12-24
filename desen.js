@@ -7,7 +7,7 @@ export const R = [ // c ana, d koyu, l açık, k krem, v vurgu
   { ad: 'mürdüm', c: '#81509b', d: '#41215a', l: '#cda2df', k: '#f7e8d8', v: '#f2b45c' }, { ad: 'gül', c: '#e97f95', d: '#a03a58', l: '#fbcacd', k: '#fff0e2', v: '#7fa468' },
   { ad: 'yün', c: '#f0e3cb', d: '#453a36', l: '#cfbd9f', k: '#fffaf0', v: '#c0603f' }, { ad: 'turkuaz', c: '#27a29a', d: '#0f5553', l: '#98dccd', k: '#f6ecd4', v: '#f38f5e' }];
 const yeni = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }, kasa = {}, hex = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
-const zar = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); };
+export const zar = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return s - Math.floor(s); };
 
 // ---- İran halısı: daha sık düğüm, bordür + köşebent + madalyon. Her rengin kendi düzeni var.
 const UI = 30;
@@ -48,7 +48,7 @@ function motif(i, L, W) { // küçük düğüm resmi; i = -1 halının arka yüz
   for (let X = 0; X < n; X++) for (let Y = 0; Y < m; Y++) { const e = Math.min(X, Y, n - 1 - X, m - 1 - Y), p = e < 1 ? [122, 92, 58] : e === 2 && (X + Y) % 4 < 2 ? [247, 230, 200] : (X + Y) % 2 ? [196, 160, 112] : [214, 182, 136], t = 1 + (Math.sin(X * 0.31 - 2) + Math.sin(X * 0.13 - 1)) * 0.022 + (zar(X, -1) - 0.5) * 0.05 + (zar(X * 3.1, Y * 1.7 - 1) - 0.5) * 0.07, o = (Y * n + X) * 4; for (let z = 0; z < 3; z++) I.data[o + z] = Math.min(255, p[z] * t); I.data[o + 3] = 255; }
   x.putImageData(I, 0, 0); return (kasa[k] = c);
 }
-function iplik() { // her düğüm küçük bir ilmek: sol üst ışık, sağ alt gölge; 'overlay' ile biner
+export function iplik() { // her düğüm küçük bir ilmek: sol üst ışık, sağ alt gölge; 'overlay' ile biner
   if (kasa.ip) return kasa.ip; const K = 10, N = 28, c = yeni(K * N, K * N), x = c.getContext('2d'); x.fillStyle = '#808080'; x.fillRect(0, 0, K * N, K * N); x.lineCap = 'round';
   for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) { const X = a * K, Y = b * K, r = zar(a, b), t = 0.75 + r * 0.5; x.fillStyle = `rgba(0,0,0,${0.34 * t})`; x.fillRect(X, Y, K, K); x.lineWidth = K * 0.46; const e = (b % 2 ? 1 : -1) * K * 0.13; x.strokeStyle = `rgba(150,150,150,1)`; x.beginPath(); x.moveTo(X + K * 0.24, Y + K / 2 + e); x.lineTo(X + K * 0.76, Y + K / 2 - e); x.stroke(); x.lineWidth = K * 0.2; x.strokeStyle = `rgba(255,255,255,${0.34 * t})`; x.beginPath(); x.moveTo(X + K * 0.26, Y + K * 0.4 + e); x.lineTo(X + K * 0.7, Y + K * 0.4 - e); x.stroke(); }
   return (kasa.ip = c);

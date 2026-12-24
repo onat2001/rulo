@@ -52,7 +52,7 @@ export class Ev {
   }
   dokun(e) { if (!this.h) return; const r = this.c.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top, c = this.kediP, h = this.h; this.api.ilk(); if (Math.hypot(X - c.x, (Y - c.y + c.S * 0.1) * 1.3) < c.S * 0.45) { this.uyanik = performance.now() + 1800; this.api.ses.mir(); return this.api.titret(12); } if (X > h.x && X < h.x + h.w && Y > h.y && Y < h.y + h.h && this.a > 0.99 && !this.K.az) { this.yon = -1; this.acT = performance.now(); this.api.ses.sar(6); this.api.titret(12); } }
 }
-export const enIleri = K => Math.max(K.b, 0, ...K.g), albumSay = K => new Set(K.g.map(L => M.LEVELS[L]?.esya[0])).size;
+export const enIleri = K => Math.max(K.b, K.yol || 0, 0, ...K.g), albumSay = K => new Set(K.g.map(L => M.LEVELS[L]?.esya[0])).size;
 
 /* ---------- pencereler ---------- */
 export function ac(ad) { const d = $(ad); d.tabIndex = -1; if (!d.open) d.showModal(); d.focus(); d.scrollTop = 0; }

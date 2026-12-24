@@ -11,7 +11,7 @@ export const payBekle = async () => { if (navigator.standalone !== true || !pay)
 // Yazı tipi sayfayı bekletmez; halı yazısı ve etiketler çizilmeden önce beklenir (en çok 1,5 sn)
 export const yaziTipi = Promise.race([(async () => { const l = $('yazitipi'); if (l.media !== 'all') await new Promise(r => { l.addEventListener('load', r, { once: true }); l.addEventListener('error', r, { once: true }); }); await document.fonts.load("800 40px 'Baloo 2'", 'AşğıİŞçöü×'); })().catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
 // Tam ekranda sayfa parmakla kaymasın; pencerelerin içi kayabilir
-if (uygulama) addEventListener('touchmove', e => { const d = e.target.closest?.('dialog'); if (!d || d.scrollHeight <= d.clientHeight) e.preventDefault(); }, { passive: false });
+if (uygulama) addEventListener('touchmove', e => { const d = e.target.closest?.('dialog,#yolkay'); if (!d || d.scrollHeight <= d.clientHeight) e.preventDefault(); }, { passive: false });
 let istem = null;
 export function kur({ ac, evde }) {
   const d = $('kur'), goster = () => { d.hidden = uygulama || cerceve || !(ios || android || istem); };
